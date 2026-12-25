@@ -23,7 +23,7 @@
 <!-- Google Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <!-- Font Awesome 6 Pro / Free -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <!-- GSAP & Canvas Support -->
@@ -1891,6 +1891,54 @@ body.mode-scroll .slide {
   letter-spacing: 0.1em;
 }
 
+/* Arabic / RTL Typography & Layout Fixes */
+[dir="rtl"] body,
+[dir="rtl"] .title-xl,
+[dir="rtl"] .hero-title,
+[dir="rtl"] h3 {
+  font-family: "Cairo", var(--font-body);
+}
+[dir="rtl"] .title-xl,
+[dir="rtl"] .hero-title {
+  letter-spacing: 0 !important;
+  line-height: 1.28 !important;
+}
+[dir="rtl"] .eyebrow {
+  letter-spacing: 0.04em;
+}
+[dir="rtl"] .manifesto-quote {
+  border-left: none;
+  border-right: 3px solid var(--crimson);
+  border-radius: var(--radius-md) 0 0 var(--radius-md);
+  background: linear-gradient(270deg, rgba(255, 42, 75, 0.08), transparent);
+}
+[dir="rtl"] .flow-step-card:not(:last-child)::after {
+  right: auto;
+  left: -10px;
+  transform: translateY(-50%) rotate(-135deg);
+}
+[dir="rtl"] .exp-bullets li {
+  padding-left: 0;
+  padding-right: 20px;
+}
+[dir="rtl"] .exp-bullets li::before {
+  left: auto;
+  right: 0;
+  content: "◂";
+}
+[dir="rtl"] .thumb-card,
+[dir="rtl"] .connect-layout-wrap {
+  text-align: right;
+}
+[dir="rtl"] .controls-dock,
+[dir="rtl"] .hologram-stage,
+[dir="rtl"] .chart-svg-wrap,
+[dir="rtl"] .radar-wrap,
+[dir="rtl"] .telemetry-track,
+[dir="rtl"] .sandbox-bars {
+  direction: ltr;
+}
+
 /* Executive Print / PDF Export */
 @media print {
   html, body {
@@ -1953,9 +2001,9 @@ body.mode-scroll .slide {
   </div>
 
   <div class="header-center">
-    <div class="mode-badge">
+    <div class="mode-badge" dir="ltr">
       <span class="live-dot"></span>
-      EXECUTIVE PORTFOLIO · 2026
+      EXECUTIVE PORTFOLIO · <span id="dynamicYear">2026</span>
     </div>
   </div>
 
@@ -2011,7 +2059,7 @@ body.mode-scroll .slide {
               <button class="btn-secondary" onclick="go(1)">
                 Explore Deck <i class="fa-solid fa-arrow-right" style="margin-left: 6px;"></i>
               </button>
-              <button class="btn-secondary" onclick="copyContact()">
+              <button class="btn-secondary" onclick="copyContact()" dir="ltr">
                 <i class="fa-solid fa-phone"></i> +20 106 681 4959
               </button>
             </div>
@@ -2073,7 +2121,7 @@ body.mode-scroll .slide {
 
             <div class="viz-card">
               <div class="viz-header">
-                <div class="viz-title"><i class="fa-solid fa-wave-square" style="color: var(--crimson);"></i> HRIS &amp; Analytics Velocity (2019–2026)</div>
+                <div class="viz-title"><i class="fa-solid fa-wave-square" style="color: var(--crimson);"></i> HRIS &amp; Analytics Velocity (2019–<span id="chartTitleYear">2026</span>)</div>
                 <div class="viz-legend">
                   <span><i class="viz-dot-crimson"></i>Automation</span>
                   <span><i class="viz-dot-cyan"></i>BI Coverage</span>
@@ -2106,7 +2154,7 @@ body.mode-scroll .slide {
                     <text x="122" y="120">2021</text>
                     <text x="226" y="120">2023</text>
                     <text x="334" y="120">2025</text>
-                    <text x="424" y="120" fill="#ff2a4b">2026</text>
+                    <text x="424" y="120" fill="#ff2a4b" id="chartAxisYear">2026</text>
                   </g>
                   <g>
                     <circle class="chart-node" cx="24" cy="94" r="4.5" fill="#ff2a4b" stroke="#06070a" stroke-width="2" data-label="2019 · HR Ops Foundation (32%)"/>
@@ -2533,7 +2581,7 @@ body.mode-scroll .slide {
                 <a class="contact-link-pill" href="https://wa.me/201066814959" target="_blank" rel="noreferrer">
                   <i class="fa-brands fa-whatsapp" style="color: #10b981;"></i> WhatsApp
                 </a>
-                <button class="contact-link-pill" onclick="copyContact()">
+                <button class="contact-link-pill" onclick="copyContact()" dir="ltr">
                   <i class="fa-solid fa-phone"></i> +20 106 681 4959
                 </button>
                 <button class="contact-link-pill" onclick="downloadVCard()">
@@ -3175,6 +3223,13 @@ body.mode-scroll .slide {
     a.click();
     showToast('vCard Downloaded');
   };
+
+  // Dynamic Year
+  const currentYear = new Date().getFullYear();
+  document.querySelectorAll('#dynamicYear, #chartTitleYear, #chartAxisYear').forEach(el => {
+    el.textContent = currentYear;
+  });
+  document.title = `Ehab Shehata | Executive Interactive Portfolio ${currentYear}`;
 
   // Initial Launch
   animateIn(slides[0]);
