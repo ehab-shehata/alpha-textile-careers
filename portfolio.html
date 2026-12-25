@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#06070a">
 <title>Ehab Shehata | Executive Interactive Portfolio 2026</title>
+<meta name="description" content="Ehab Shehata — HR Business Partner & Workforce Analytics Architect. Bridging strategic HR, workforce operations, and custom HRIS technology.">
+<!-- Open Graph / Social Share Preview -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ehab-shehata.github.io/alpha-textile-careers/portfolio.html">
+<meta property="og:title" content="Ehab Shehata | HR Business Partner &amp; Workforce Analytics">
+<meta property="og:description" content="Executive Interactive Portfolio 2026 — People Strategy, Power BI Intelligence &amp; Custom HRIS (HR-MASTER).">
+<meta property="og:image" content="https://ehab-shehata.github.io/alpha-textile-careers/ehab-avatar.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ehab Shehata | HR Business Partner &amp; Workforce Analytics">
+<meta name="twitter:description" content="Executive Interactive Portfolio 2026 — People Strategy, Power BI Intelligence &amp; Custom HRIS.">
+<meta name="twitter:image" content="https://ehab-shehata.github.io/alpha-textile-careers/ehab-avatar.jpg">
 <!-- Google Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1726,9 +1737,17 @@ body.mode-scroll .slide {
 @media (max-width: 1080px) {
   .hero-layout, .profile-grid, .toolkit-layout, .timeline-grid {
     grid-template-columns: 1fr;
-    gap: 30px;
+    gap: 24px;
   }
-  .hero-visual-col { display: none; }
+  .hero-visual-col {
+    display: flex;
+    order: -1;
+    height: auto;
+    min-height: 250px;
+  }
+  .hologram-stage {
+    width: min(64vw, 280px);
+  }
   .cards-matrix, .credentials-grid, .thumbs-grid {
     grid-template-columns: 1fr 1fr;
   }
@@ -1739,20 +1758,174 @@ body.mode-scroll .slide {
 }
 
 @media (max-width: 768px) {
-  .app-header { padding: 0 18px; }
+  .app-header { padding: 0 14px; }
   .header-center, .hint-text { display: none; }
-  .slide { padding: 40px 5vw 120px 5vw; }
-  .cards-matrix, .credentials-grid, .thumbs-grid, .values-row, .impacts-row, .stat-quad, .flow-container {
+  .slide {
+    padding: 84px 5vw 110px 5vw;
+    overflow-y: auto;
+    justify-content: flex-start;
+  }
+  .cards-matrix, .credentials-grid, .thumbs-grid, .values-row, .impacts-row, .stat-quad, .flow-container, .viz-command-grid, .connect-layout-wrap {
     grid-template-columns: 1fr;
   }
   .flow-step-card::after { display: none !important; }
-  .hero-title { font-size: 46px; }
+  .hero-title { font-size: 42px; }
   .controls-dock {
     width: 92%;
     justify-content: space-between;
-    bottom: 16px;
+    bottom: 14px;
+    padding: 8px 14px;
   }
-  .progress-rail { width: 80px; }
+  .progress-rail { width: 70px; }
+  .sat-pill { padding: 6px 11px; font-size: 9px; }
+}
+
+/* HR-MASTER Live Sandbox & Connect QR */
+.hr-master-sandbox {
+  margin-top: 16px;
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(145deg, rgba(16, 20, 30, 0.9), rgba(9, 12, 18, 0.96));
+  border: 1px solid var(--border);
+  box-shadow: 0 16px 35px rgba(0,0,0,0.45);
+}
+.sandbox-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+.sandbox-tab {
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.03);
+  color: var(--ink-secondary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.sandbox-tab.active, .sandbox-tab:hover {
+  background: var(--crimson);
+  border-color: var(--crimson);
+  color: #fff;
+  box-shadow: 0 0 16px var(--crimson-glow);
+}
+.sandbox-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.sandbox-kpi {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+.sandbox-kpi-val {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+}
+.sandbox-kpi-lbl {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+.sandbox-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  height: 46px;
+  padding-top: 6px;
+}
+.sandbox-bar {
+  flex: 1;
+  border-radius: 4px 4px 0 0;
+  background: linear-gradient(180deg, var(--crimson), rgba(255,42,75,0.25));
+  transition: height 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+}
+.sandbox-bar:nth-child(even) {
+  background: linear-gradient(180deg, var(--cyan), rgba(0,240,255,0.22));
+}
+
+.connect-layout-wrap {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 28px;
+  align-items: center;
+  text-align: left;
+}
+.qr-card {
+  padding: 16px;
+  border-radius: var(--radius-md);
+  background: rgba(12, 16, 24, 0.9);
+  border: 1px solid var(--border-focus);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.5), 0 0 30px var(--crimson-glow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+.qr-card img {
+  width: 124px;
+  height: 124px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.12);
+}
+.qr-card span {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ink-secondary);
+  letter-spacing: 0.1em;
+}
+
+/* Executive Print / PDF Export */
+@media print {
+  html, body {
+    height: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  #bg-canvas, .grid-overlay, #cursor-spotlight, .mesh-glow, .app-header, .controls-dock, .overview-modal, .cmd-palette-backdrop {
+    display: none !important;
+  }
+  .view-viewport, .deck-view {
+    position: static !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+  .slide {
+    display: flex !important;
+    position: static !important;
+    opacity: 1 !important;
+    transform: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 24px 0 !important;
+    page-break-inside: avoid;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .title-xl, .hero-title, h2, h3, .stat-number, .sandbox-kpi-val {
+    color: #0f172a !important;
+    -webkit-text-fill-color: #0f172a !important;
+  }
+  p, span, li, .stat-label, .sub-lead {
+    color: #334155 !important;
+  }
+  .stat-card, .viz-card, .flow-step-card, .experience-card, .hr-master-hero, .hr-master-sandbox, .cred-card, .contact-hero-card {
+    background: #f8fafc !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+  }
 }
 </style>
 </head>
@@ -1787,6 +1960,12 @@ body.mode-scroll .slide {
       <i class="fa-solid fa-magnifying-glass"></i>
       <span>Search</span>
       <kbd>⌘K</kbd>
+    </button>
+    <button class="btn-icon" id="themeToggleBtn" title="Switch Theme (Crimson / Gold / Emerald)">
+      <i class="fa-solid fa-palette"></i>
+    </button>
+    <button class="btn-icon" id="langToggleBtn" title="Switch Language (EN / AR)" style="font-family: var(--font-mono); font-size: 11px; font-weight: 700; width: auto; padding: 0 11px;">
+      AR
     </button>
     <button class="btn-icon" id="modeToggleBtn" title="Switch between Slide Deck & Scroll Mode">
       <i class="fa-solid fa-table-columns"></i>
@@ -2155,14 +2334,50 @@ body.mode-scroll .slide {
             </div>
           </div>
 
-          <div class="tool-chips-cloud">
-            <div class="tool-chip" title="Interactive KPI Dashboards & DAX Modeling"><i class="fa-solid fa-chart-column"></i> Power BI</div>
-            <div class="tool-chip" title="Advanced Modeling & Analytics"><i class="fa-solid fa-file-excel"></i> Microsoft Excel</div>
-            <div class="tool-chip" title="Relational Data Architecture"><i class="fa-solid fa-database"></i> MySQL</div>
-            <div class="tool-chip" title="Backend Web Application Engineering"><i class="fa-brands fa-php"></i> PHP</div>
-            <div class="tool-chip" title="Proprietary HRIS Platform"><i class="fa-solid fa-laptop-code"></i> HR-MASTER</div>
-            <div class="tool-chip" title="Predictive Workforce Modeling"><i class="fa-solid fa-brain"></i> AI & Data Analytics</div>
-            <div class="tool-chip" title="Adaptive Iterative Project Delivery"><i class="fa-solid fa-diagram-project"></i> Agile Project Management</div>
+          <div>
+            <div class="tool-chips-cloud">
+              <div class="tool-chip" title="Interactive KPI Dashboards & DAX Modeling"><i class="fa-solid fa-chart-column"></i> Power BI</div>
+              <div class="tool-chip" title="Advanced Modeling & Analytics"><i class="fa-solid fa-file-excel"></i> Microsoft Excel</div>
+              <div class="tool-chip" title="Relational Data Architecture"><i class="fa-solid fa-database"></i> MySQL</div>
+              <div class="tool-chip" title="Backend Web Application Engineering"><i class="fa-brands fa-php"></i> PHP</div>
+              <div class="tool-chip" title="Proprietary HRIS Platform"><i class="fa-solid fa-laptop-code"></i> HR-MASTER</div>
+              <div class="tool-chip" title="Predictive Workforce Modeling"><i class="fa-solid fa-brain"></i> AI & Data Analytics</div>
+              <div class="tool-chip" title="Adaptive Iterative Project Delivery"><i class="fa-solid fa-diagram-project"></i> Agile Project Management</div>
+            </div>
+
+            <div class="hr-master-sandbox" id="hrMasterSandbox">
+              <div class="viz-header" style="margin-bottom: 10px;">
+                <div class="viz-title"><i class="fa-solid fa-terminal" style="color: var(--cyan);"></i> HR-MASTER Live Demo</div>
+                <span class="viz-live-badge"><span class="viz-live-dot"></span> INTERACTIVE</span>
+              </div>
+              <div class="sandbox-tabs">
+                <button class="sandbox-tab active" data-module="attendance">Attendance</button>
+                <button class="sandbox-tab" data-module="turnover">Turnover Risk</button>
+                <button class="sandbox-tab" data-module="sam">Plant SAM</button>
+              </div>
+              <div class="sandbox-kpis">
+                <div class="sandbox-kpi">
+                  <div class="sandbox-kpi-val" id="sbVal1">96.8%</div>
+                  <div class="sandbox-kpi-lbl" id="sbLbl1">Present Rate</div>
+                </div>
+                <div class="sandbox-kpi">
+                  <div class="sandbox-kpi-val" id="sbVal2" style="color: var(--cyan);">1,240</div>
+                  <div class="sandbox-kpi-lbl" id="sbLbl2">Active Staff</div>
+                </div>
+                <div class="sandbox-kpi">
+                  <div class="sandbox-kpi-val" id="sbVal3" style="color: var(--crimson);">0.4%</div>
+                  <div class="sandbox-kpi-lbl" id="sbLbl3">Late Variance</div>
+                </div>
+              </div>
+              <div class="sandbox-bars" id="sbBars">
+                <div class="sandbox-bar" style="height: 78%;"></div>
+                <div class="sandbox-bar" style="height: 92%;"></div>
+                <div class="sandbox-bar" style="height: 85%;"></div>
+                <div class="sandbox-bar" style="height: 96%;"></div>
+                <div class="sandbox-bar" style="height: 89%;"></div>
+                <div class="sandbox-bar" style="height: 98%;"></div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -2299,29 +2514,41 @@ body.mode-scroll .slide {
       <!-- SLIDE 09: LET'S CONNECT -->
       <section class="slide" data-title="Let's Connect" id="slide-8">
         <div class="contact-hero-card">
-          <div class="eyebrow" style="color: var(--coral);">08 / Partnership</div>
-          <h2 class="title-xl">Let's Build Better<br><span class="accent-text">Workforce Outcomes.</span></h2>
-          <p class="sub-lead">
-            Open to high-impact engagements in HR Transformation, People Analytics Architecture, Workforce Planning, and Custom HRIS Development.
-          </p>
+          <div class="connect-layout-wrap">
+            <div>
+              <div class="eyebrow" style="color: var(--coral);">08 / Partnership</div>
+              <h2 class="title-xl">Let's Build Better<br><span class="accent-text">Workforce Outcomes.</span></h2>
+              <p class="sub-lead">
+                Open to high-impact engagements in HR Transformation, People Analytics Architecture, Workforce Planning, and Custom HRIS Development.
+              </p>
 
-          <div class="contact-links-grid">
-            <a class="contact-link-pill" href="https://www.linkedin.com/in/ehab-shehata" target="_blank" rel="noreferrer">
-              <i class="fa-brands fa-linkedin"></i> linkedin.com/in/ehab-shehata
-            </a>
-            <button class="contact-link-pill" onclick="copyContact()">
-              <i class="fa-solid fa-phone"></i> +20 106 681 4959 (Copy)
-            </button>
-            <span class="contact-link-pill" style="cursor: default;">
-              <i class="fa-solid fa-location-dot"></i> Alexandria, Egypt
-            </span>
-            <button class="contact-link-pill" onclick="window.print()">
-              <i class="fa-solid fa-print"></i> Print / Save as PDF
-            </button>
+              <div class="contact-links-grid" style="justify-content: flex-start;">
+                <a class="contact-link-pill" href="https://www.linkedin.com/in/ehab-shehata" target="_blank" rel="noreferrer">
+                  <i class="fa-brands fa-linkedin"></i> LinkedIn
+                </a>
+                <a class="contact-link-pill" href="https://wa.me/201066814959" target="_blank" rel="noreferrer">
+                  <i class="fa-brands fa-whatsapp" style="color: #10b981;"></i> WhatsApp
+                </a>
+                <button class="contact-link-pill" onclick="copyContact()">
+                  <i class="fa-solid fa-phone"></i> +20 106 681 4959
+                </button>
+                <button class="contact-link-pill" onclick="downloadVCard()">
+                  <i class="fa-solid fa-address-card"></i> Save vCard
+                </button>
+                <button class="contact-link-pill" onclick="window.print()">
+                  <i class="fa-solid fa-file-pdf"></i> Download / Print CV
+                </button>
+              </div>
+            </div>
+
+            <div class="qr-card">
+              <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&bgcolor=0b0e14&color=ffffff&data=https://www.linkedin.com/in/ehab-shehata" alt="QR Code LinkedIn Ehab Shehata">
+              <span>SCAN TO CONNECT</span>
+            </div>
           </div>
 
-          <div style="margin-top: 48px; font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.12em; color: var(--muted);">
-            EHAB SHEHATA <span style="color: var(--crimson);">//</span> HR BUSINESS PARTNER & WORKFORCE ANALYTICS
+          <div style="margin-top: 32px; font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.12em; color: var(--muted);">
+            EHAB SHEHATA <span style="color: var(--crimson);">//</span> HR BUSINESS PARTNER &amp; WORKFORCE ANALYTICS
           </div>
         </div>
       </section>
@@ -2844,6 +3071,106 @@ body.mode-scroll .slide {
       });
     });
   }
+
+  // Theme Switcher (Crimson Cyber / Royal Gold / Emerald Tech)
+  const themes = [
+    { name: 'Crimson Cyber', crimson: '#ff2a4b', glow: 'rgba(255, 42, 75, 0.35)', coral: '#ff6584', cyan: '#00f0ff' },
+    { name: 'Royal Gold', crimson: '#f59e0b', glow: 'rgba(245, 158, 11, 0.35)', coral: '#fbbf24', cyan: '#38bdf8' },
+    { name: 'Emerald Tech', crimson: '#10b981', glow: 'rgba(16, 185, 129, 0.35)', coral: '#34d399', cyan: '#00f0ff' }
+  ];
+  let themeIdx = 0;
+  const themeBtn = document.getElementById('themeToggleBtn');
+  if (themeBtn) {
+    themeBtn.addEventListener('click', () => {
+      themeIdx = (themeIdx + 1) % themes.length;
+      const t = themes[themeIdx];
+      const root = document.documentElement.style;
+      root.setProperty('--crimson', t.crimson);
+      root.setProperty('--crimson-glow', t.glow);
+      root.setProperty('--coral', t.coral);
+      root.setProperty('--cyan', t.cyan);
+      root.setProperty('--border-focus', t.crimson);
+      showToast(`Theme: ${t.name}`);
+    });
+  }
+
+  // Language Toggle (EN / AR)
+  let isArabic = false;
+  const langBtn = document.getElementById('langToggleBtn');
+  const i18nMap = {
+    heroDesc: {
+      en: 'Bridging strategic human resources, workforce operations, and data-driven technology to turn people information into better business decisions.',
+      ar: 'الربط بين الموارد البشرية الاستراتيجية، وعمليات القوى العاملة، والتكنولوجيا المدعومة بالبيانات لتحويل معلومات الأفراد إلى قرارات أعمال أفضل.'
+    },
+    slide1Title: { en: 'People strategy.<br><span class="accent-text">Powered by data.</span>', ar: 'استراتيجية الأفراد.<br><span class="accent-text">مدعومة بالبيانات.</span>' },
+    slide2Title: { en: 'Six Connected Areas<br>of <span class="accent-text">Expertise.</span>', ar: 'ستة مجالات مترابطة<br>من <span class="accent-text">الخبرة.</span>' },
+    slide3Title: { en: 'From Workforce Data<br>to <span class="accent-text">Business Action.</span>', ar: 'من بيانات القوى العاملة<br>إلى <span class="accent-text">قرارات الأعمال.</span>' },
+    slide4Title: { en: 'Built Through<br><span class="accent-text">Hands-On HR.</span>', ar: 'خبرة مبنية على<br><span class="accent-text">الممارسة العملية.</span>' },
+    slide5Title: { en: 'Technology with<br><span class="accent-text">an HR Purpose.</span>', ar: 'تكنولوجيا مصممة<br><span class="accent-text">لخدمة الموارد البشرية.</span>' },
+    slide6Title: { en: 'A Foundation in HR.<br><span class="accent-text">A Habit of Learning.</span>', ar: 'أساس قوي في HR.<br><span class="accent-text">وشغف بالتعلم المستمر.</span>' },
+    slide7Title: { en: 'The Principles Behind<br><span class="accent-text">the Impact.</span>', ar: 'المبادئ التي تصنع<br><span class="accent-text">الأثر الحقيقي.</span>' },
+    slide8Title: { en: "Let's Build Better<br><span class=\"accent-text\">Workforce Outcomes.</span>", ar: 'لنبني معاً نتائج أفضل<br><span class="accent-text">للقوى العاملة.</span>' }
+  };
+  if (langBtn) {
+    langBtn.addEventListener('click', () => {
+      isArabic = !isArabic;
+      document.documentElement.dir = isArabic ? 'rtl' : 'ltr';
+      langBtn.textContent = isArabic ? 'EN' : 'AR';
+      const lang = isArabic ? 'ar' : 'en';
+      const heroDesc = document.querySelector('.hero-description');
+      if (heroDesc) heroDesc.textContent = i18nMap.heroDesc[lang];
+      for (let i = 1; i <= 8; i++) {
+        const h2 = document.querySelector(`#slide-${i} .title-xl`);
+        if (h2 && i18nMap[`slide${i}Title`]) h2.innerHTML = i18nMap[`slide${i}Title`][lang];
+      }
+      showToast(isArabic ? 'تم التحويل إلى العربية' : 'Switched to English');
+    });
+  }
+
+  // HR-MASTER Interactive Sandbox Tabs
+  const sandboxData = {
+    attendance: { v1: '96.8%', l1: 'Present Rate', v2: '1,240', l2: 'Active Staff', v3: '0.4%', l3: 'Late Variance', bars: [78, 92, 85, 96, 89, 98] },
+    turnover: { v1: '2.1%', l1: 'Monthly Churn', v2: '94.5%', l2: 'Retention Rate', v3: 'LOW', l3: 'Risk Index', bars: [45, 38, 32, 28, 22, 18] },
+    sam: { v1: '91.4%', l1: 'Line Efficiency', v2: '18', l2: 'Active Lines', v3: '+12%', l3: 'Output Gain', bars: [65, 74, 80, 86, 91, 95] }
+  };
+  document.querySelectorAll('.sandbox-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.sandbox-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const d = sandboxData[tab.getAttribute('data-module')];
+      if (!d) return;
+      document.getElementById('sbVal1').textContent = d.v1;
+      document.getElementById('sbLbl1').textContent = d.l1;
+      document.getElementById('sbVal2').textContent = d.v2;
+      document.getElementById('sbLbl2').textContent = d.l2;
+      document.getElementById('sbVal3').textContent = d.v3;
+      document.getElementById('sbLbl3').textContent = d.l3;
+      const bars = document.querySelectorAll('#sbBars .sandbox-bar');
+      d.bars.forEach((h, idx) => { if (bars[idx]) bars[idx].style.height = h + '%'; });
+    });
+  });
+
+  // Download vCard (.vcf)
+  window.downloadVCard = function() {
+    const vcf = [
+      'BEGIN:VCARD',
+      'VERSION:3.0',
+      'N:Shehata;Ehab;;;',
+      'FN:Ehab Shehata',
+      'ORG:Alpha Textile Co.',
+      'TITLE:HR Business Partner & Workforce Analytics',
+      'TEL;TYPE=CELL:+201066814959',
+      'URL:https://www.linkedin.com/in/ehab-shehata',
+      'ADR;TYPE=WORK:;;Alexandria;;Egypt',
+      'END:VCARD'
+    ].join('\n');
+    const blob = new Blob([vcf], { type: 'text/vcard' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'Ehab_Shehata.vcf';
+    a.click();
+    showToast('vCard Downloaded');
+  };
 
   // Initial Launch
   animateIn(slides[0]);
